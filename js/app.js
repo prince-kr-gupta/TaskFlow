@@ -185,7 +185,7 @@ function showUndoToast(deletedTask) {
         <span>Deleted "<strong>${deletedTask.title}</strong>"</span>
         <button type="button" id="undoDeleteBtn" class="primary-btn">Undo</button>
     `;
-    document.body.appendChild(toast);
+    document.body.appendChild(toast);;
 
     document.getElementById("undoDeleteBtn").addEventListener("click", () => {
         const restored = restoreTask(deletedTask);
