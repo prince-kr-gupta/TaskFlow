@@ -191,7 +191,7 @@ function showUndoToast(deletedTask) {
         const restored = restoreTask(deletedTask);
         updateBoard(restored);
         toast.remove();
-    });;
+    });
 
     toastTimer = setTimeout(() => toast.remove(), 4500);
 }
