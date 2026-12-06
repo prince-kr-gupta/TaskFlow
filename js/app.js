@@ -1,4 +1,4 @@
-import { loadTasks, addTask, editTask, moveTask, deleteTask, restoreTask} from "./modules/taskManager.js";
+import { loadTasks, addTask, editTask, moveTask, deleteTask, restoreTask } from "./modules/taskManager.js";
 import { renderBoard } from "./modules/board.js";
 import { initTheme } from "./modules/theme.js";
 import { initDragDrop } from "./modules/dragDrop.js";
@@ -6,6 +6,7 @@ import { renderCalendar } from "./modules/calendar.js";
 import { initNotes } from "./modules/notes.js";
 import { renderAnalytics } from "./modules/analytics.js";
 import { filterTasks, sortTasks, initFilters } from "./modules/filters.js";
+import { escapeHTML } from "./utils.js";
 
 const taskModal = document.getElementById("taskModal");
 const modalTitle = taskModal.querySelector(".modal-header h2");
@@ -138,10 +139,13 @@ kanbanBoard.addEventListener("click", function (event) {
     }
 
     if (clickedElement.classList.contains("delete-btn")) {
+        const deletedTask = tasks.find(t => t.id === taskId);
         const updatedTasks = deleteTask(taskId);
         updateBoard(updatedTasks);
+        if (deletedTask) {
+            showUndoToast(deletedTask);
+        }
     }
-  
 });
 
 // Active sidebar navigation & header sync
@@ -155,7 +159,7 @@ navLinks.forEach(link => {
     });
 });
 
-// 1. Click any calendar day to open modal pre-filled with that due date
+// Click any calendar day to open modal pre-filled with that due date
 const calendarContainer = document.querySelector(".calendar-container");
 calendarContainer?.addEventListener("click", (event) => {
     const dayCell = event.target.closest(".calendar-day[data-date]");
@@ -165,7 +169,7 @@ calendarContainer?.addEventListener("click", (event) => {
     dateInput.value = dayCell.dataset.date;
 });
 
-// 2. Undo Toast helper (call showUndoToast(deletedTask) right after deleteTask)
+// Undo Toast helper
 let toastTimer;
 function showUndoToast(deletedTask) {
     document.getElementById("undoToast")?.remove();
@@ -175,7 +179,7 @@ function showUndoToast(deletedTask) {
     toast.id = "undoToast";
     toast.className = "undo-toast";
     toast.innerHTML = `
-        <span>Deleted "<strong>${deletedTask.title}</strong>"</span>
+        <span>Deleted "<strong>${escapeHTML(deletedTask.title)}</strong>"</span>
         <button type="button" id="undoDeleteBtn" class="primary-btn">Undo</button>
     `;
     document.body.appendChild(toast);
