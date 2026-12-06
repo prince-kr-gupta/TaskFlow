@@ -141,14 +141,7 @@ kanbanBoard.addEventListener("click", function (event) {
         const updatedTasks = deleteTask(taskId);
         updateBoard(updatedTasks);
     }
-    if (clickedElement.classList.contains("delete-btn")) {
-        const deletedTask = tasks.find(t => t.id === taskId);
-        const updatedTasks = deleteTask(taskId);
-        updateBoard(updatedTasks);
-        if (deletedTask) {
-            showUndoToast(deletedTask);
-        }
-    }
+  
 });
 
 // Active sidebar navigation & header sync
