@@ -5,15 +5,15 @@ export function loadTasks() {
     return getTasks();
 }
 
-export function addTask(title, description, priority, dueDate) {
+export function addTask(title, description = "", priority = "medium", dueDate = "") {
     const tasks = getTasks();
 
     const newTask = {
         id: generateId(),
         title: title.trim(),
         description: description.trim(),
-        priority: priority,
-        dueDate: dueDate,
+        priority,
+        dueDate,
         status: "todo"
     };
 
@@ -53,7 +53,7 @@ export function editTask(taskId, updates) {
         tasks[index] = {
             ...tasks[index],
             title: updates.title.trim(),
-            description: updates.description.trim(),
+            description: (updates.description || "").trim(),
             priority: updates.priority,
             dueDate: updates.dueDate
         };
@@ -62,9 +62,12 @@ export function editTask(taskId, updates) {
 
     return tasks;
 }
+
 export function restoreTask(task) {
     const tasks = getTasks();
-    tasks.push(task);
-    saveTasks(tasks);
+    if (!tasks.some(t => t.id === task.id)) {
+        tasks.push(task);
+        saveTasks(tasks);
+    }
     return tasks;
 }
