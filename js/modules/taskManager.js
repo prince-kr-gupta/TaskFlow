@@ -68,6 +68,6 @@ export function restoreTask(task) {
     if (!tasks.some(t => t.id === task.id)) {
         tasks.push(task);
         saveTasks(tasks);
-    }
+    
     return tasks;
 }
