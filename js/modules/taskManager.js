@@ -65,7 +65,7 @@ export function editTask(taskId, updates) {
 
 export function restoreTask(task) {
     const tasks = getTasks();
-    if (!tasks.some(t => t.id === task.id)) {
+    if (!tasks.some(t t.id === task.id)) {
         tasks.push(task);
         saveTasks(tasks);
     }
