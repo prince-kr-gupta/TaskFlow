@@ -2,7 +2,24 @@ import { generateId } from "../utils.js";
 
 const NOTES_KEY = "taskflow_notes";
 
+function getNotes() {
+    try {
+        const data = localStorage.getItem(NOTES_KEY);
+        const parsed = data ? JSON.parse(data) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.error("Failed to read notes:", error);
+        return [];
+    }
+}
 
+function saveNotes(notes) {
+    try {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    } catch (error) {
+        console.error("Failed to save notes:", error);
+    }
+}
 
 function renderNotes(notes) {
     const container = document.getElementById("notesContainer");
