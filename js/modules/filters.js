@@ -86,19 +86,7 @@ export function sortTasks(tasks, sortBy = 'default') {
         case 'priority-asc':
             return copy.sort((a, b) => (PRIORITY_WEIGHT[a.priority] || 0) - (PRIORITY_WEIGHT[b.priority] || 0));
 
-        case 'due-asc':
-            return copy.sort((a, b) => {
-                if (!a.dueDate) return 1;
-                if (!b.dueDate) return -1;
-                return a.dueDate.localeCompare(b.dueDate);
-            });
-
-        case 'due-desc':
-            return copy.sort((a, b) => {
-                if (!a.dueDate) return 1;
-                if (!b.dueDate) return -1;
-                return b.dueDate.localeCompare(a.dueDate);
-            });
+       
 
         default:
             return copy;
