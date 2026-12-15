@@ -26,7 +26,7 @@ function createTaskCard(task) {
         <div class="task-actions">
             ${buttonsHTML}
         </div>
-    `
+    `;
 
     return card;
 }
