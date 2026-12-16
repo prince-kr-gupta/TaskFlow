@@ -42,7 +42,7 @@ export function renderBoard(tasks, allTasks = tasks) {
 
     let todoCount = 0;
     let progressCount = 0;
-    let doneCount = 0;
+    let doneCount = 0
 
     for (const task of tasks) {
         const card = createTaskCard(task);
