@@ -78,7 +78,7 @@ export function renderCalendar(tasks = latestTasks) {
                 <div class="calendar-tasks">${tasksHTML}</div>
             </div>
         `;
-    
+        }
 
     html += `</div>`;
     container.innerHTML = html;
