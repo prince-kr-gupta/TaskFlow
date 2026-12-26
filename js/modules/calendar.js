@@ -91,7 +91,7 @@ export function renderCalendar(tasks = latestTasks) {
     document.getElementById("todayBtn").addEventListener("click", function () {
         currentDate = new Date();
         renderCalendar(latestTasks);
-    })
+    });
 
     document.getElementById("nextMonthBtn").addEventListener("click", function () {
         currentDate = new Date(year, month + 1, 1);
