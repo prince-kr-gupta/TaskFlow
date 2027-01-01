@@ -21,7 +21,7 @@ export function renderCalendar(tasks = latestTasks) {
     const monthName = currentDate.toLocaleDateString("en-US", {
         month: "long",
         year: "numeric"
-    });
+    })
 
     const firstDayIndex = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
